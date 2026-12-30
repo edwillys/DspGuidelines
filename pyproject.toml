@@ -6,7 +6,7 @@ dependencies = []
 
 [dependency-groups]
 # Pinned, so that local checks and CI agree.
-# Repositories that use this one install the cpp group from here.
+# Other repositories install these groups from here: cpp without Python code, dev with it.
 cpp = ["clang-format==18.1.8"]
 dev = [
     { include-group = "cpp" },
@@ -20,10 +20,14 @@ dev = [
 testpaths = ["scripts/test"]
 pythonpath = ["scripts"]
 
+# Other repositories pass this file to Black and isort.
 [tool.black]
 line-length = 100
 target-version = ["py312"]
+extend-exclude = "/deps/"
 
 [tool.isort]
 profile = "black"
 line_length = 100
+extend_skip = ["deps"]
+skip_gitignore = true

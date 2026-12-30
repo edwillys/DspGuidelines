@@ -15,7 +15,8 @@ Shared guidelines, tool settings, and scripts for audio DSP and plugin repositor
 | [review-local](skills/review-local/SKILL.md) | Agent skill that reviews local changes | every repository |
 | `cpp/` | `.clang-format`, `.clang-tidy`, and a CMake function that runs clang-tidy in parallel | every repository |
 | `scripts/format_cpp.py` | Formatting and the file length limit | every repository |
-| `pyproject.toml` | Pinned tool versions; the `cpp` group is for other repositories | every repository |
+| `pyproject.toml` | Pinned tool versions, and the settings for Black and isort | every repository |
+| `.flake8` | Settings for Flake8 | repositories with Python |
 
 ## Use it in a repository
 
@@ -39,9 +40,17 @@ Shared guidelines, tool settings, and scripts for audio DSP and plugin repositor
    "C_Cpp.codeAnalysis.clangTidy.args": ["--config-file=${workspaceFolder}/deps/DspGuidelines/cpp/.clang-tidy"]
    ```
 
-3. Write a short `AGENTS.md` that links to the guidelines that apply and adds the repository's own rules.
-4. Claude Code: import `AGENTS.md` and the guidelines in `CLAUDE.md`, one per line, such as `@deps/DspGuidelines/instructions/shared/general.instructions.md`. Add a skill in `.claude/skills/` that points to the shared one.
-5. VS Code: add `deps/DspGuidelines/instructions/shared`, and `instructions/plugin` for plugins, to `chat.instructionsFilesLocations` and `deps/DspGuidelines/skills` to `chat.agentSkillsLocations`.
+3. For Python code, install the `dev` group instead of `cpp` and pass the shared settings. These tools cannot include another file, so the repository needs no sections for them in its own `pyproject.toml`.
+
+   ```sh
+   python -m black --config deps/DspGuidelines/pyproject.toml --check .
+   python -m isort --settings-file deps/DspGuidelines/pyproject.toml --check .
+   python -m flake8 --config deps/DspGuidelines/.flake8 .
+   ```
+
+4. Write a short `AGENTS.md` that links to the guidelines that apply and adds the repository's own rules.
+5. Claude Code: import `AGENTS.md` and the guidelines in `CLAUDE.md`, one per line, such as `@deps/DspGuidelines/instructions/shared/general.instructions.md`. Add a skill in `.claude/skills/` that points to the shared one.
+6. VS Code: add `deps/DspGuidelines/instructions/shared`, and `instructions/plugin` for plugins, to `chat.instructionsFilesLocations` and `deps/DspGuidelines/skills` to `chat.agentSkillsLocations`.
 
 ## Development
 
