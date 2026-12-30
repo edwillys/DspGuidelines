@@ -10,6 +10,9 @@ FormatStyle: file
 CheckOptions:
   - key: readability-function-cognitive-complexity.Threshold
     value: '10'
+  # Test assertions are macros with hidden branches.
+  - key: readability-function-cognitive-complexity.IgnoreMacros
+    value: 'true'
   - key: readability-magic-numbers.IgnoredIntegerValues
     value: '1;2'
   - key: readability-magic-numbers.IgnoredFloatingPointValues
