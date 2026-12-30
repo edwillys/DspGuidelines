@@ -1,0 +1,16 @@
+Checks: >
+  -*,
+  bugprone-*,
+  performance-*,
+  readability-magic-numbers,
+  readability-function-cognitive-complexity
+WarningsAsErrors: ''
+# Each repository passes its own header filter on the command line.
+FormatStyle: file
+CheckOptions:
+  - key: readability-function-cognitive-complexity.Threshold
+    value: '10'
+  - key: readability-magic-numbers.IgnoredIntegerValues
+    value: '1;2'
+  - key: readability-magic-numbers.IgnoredFloatingPointValues
+    value: '0.0;1.0;2.0'

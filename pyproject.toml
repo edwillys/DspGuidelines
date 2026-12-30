@@ -1,0 +1,29 @@
+[project]
+name = "dsp-guidelines"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+# Pinned, so that local checks and CI agree.
+# Repositories that use this one install the cpp group from here.
+cpp = ["clang-format==18.1.8"]
+dev = [
+    { include-group = "cpp" },
+    "black==26.1.0",
+    "flake8==7.3.0",
+    "isort==8.0.0",
+    "pytest>=8.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["scripts/test"]
+pythonpath = ["scripts"]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
